@@ -1,27 +1,78 @@
 /* ============================
-   Scheduler — Calendar Modal
+   Scheduler — Panel (chat-area override)
    ============================ */
 
-/* --- Full-screen modal --- */
-.scheduler-dialog {
-  width: 90vw;
-  max-width: 860px;
-  height: 80vh;
-  max-height: 640px;
+/* --- Full panel (like sticky notes archive) --- */
+#scheduler-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
   overflow: hidden;
 }
+#scheduler-panel.hidden { display: none; }
 
-/* --- Header --- */
+/* --- Panel header --- */
+.scheduler-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 12px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.scheduler-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scheduler-panel-title-wrap .lucide {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+.scheduler-panel-title-wrap h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.scheduler-panel-tabs {
+  display: flex;
+  margin-left: 16px;
+}
+
+.scheduler-panel-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-left: auto;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.scheduler-panel-close .lucide { width: 16px; height: 16px; }
+.scheduler-panel-close:hover { background: rgba(var(--overlay-rgb), 0.06); color: var(--text); border-color: var(--text-dimmer); }
+
+/* --- Calendar sub-header --- */
 .scheduler-header {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 12px 24px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg-alt);
   flex-shrink: 0;
 }
 
@@ -99,23 +150,6 @@
 
 .scheduler-view-btn:not(.active):hover {
   background: var(--hover);
-}
-
-.scheduler-close {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  padding: 4px;
-  margin-left: 8px;
-  font-size: 20px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-}
-
-.scheduler-close:hover {
-  color: var(--text);
 }
 
 /* --- Calendar grid (month view) --- */
@@ -476,12 +510,10 @@
 
 /* --- Responsive --- */
 @media (max-width: 600px) {
-  .scheduler-dialog {
-    width: 100vw;
-    height: 100vh;
-    max-width: none;
-    max-height: none;
-    border-radius: 0;
+  .scheduler-panel-header {
+    padding: 12px 16px 0;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .scheduler-header {

@@ -2,6 +2,16 @@
    Scheduler — Edit Modal
    ============================ */
 
+#schedule-edit-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 310;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#schedule-edit-modal.hidden { display: none; }
+
 .schedule-edit-dialog {
   width: 420px;
   max-width: 90vw;
@@ -366,6 +376,165 @@
 .sched-btn-delete:hover {
   background: color-mix(in srgb, var(--error) 12%, transparent);
   border-color: var(--error);
+}
+
+/* --- Scheduler tabs (Calendar / Tasks) --- */
+.scheduler-tab {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  transition: all 0.12s;
+}
+
+.scheduler-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.scheduler-tab:not(.active):hover {
+  color: var(--text);
+}
+
+/* --- Tasks list --- */
+.scheduler-library {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 24px;
+}
+
+.job-library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.job-library-item {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: border-color 0.12s;
+}
+
+.job-library-item:hover {
+  border-color: var(--accent);
+}
+
+.job-library-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.job-library-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.job-library-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.job-library-badge.scheduled {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+
+.job-library-badge.oneoff {
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.job-library-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.job-library-task {
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.job-library-cron {
+  font-weight: 600;
+}
+
+.job-library-last-run {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.job-library-last-run .pass {
+  color: var(--success);
+}
+
+.job-library-last-run .fail {
+  color: var(--error);
+}
+
+.job-library-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.job-lib-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.12s;
+}
+
+.job-lib-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.job-lib-btn.danger:hover {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+  border-color: var(--error);
+}
+
+/* --- Ralph wizard repeat select --- */
+.ralph-input-select {
+  background: var(--input-bg, var(--bg-alt));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 28px 6px 8px;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  font-family: inherit;
+}
+
+.ralph-input-select:focus {
+  border-color: var(--accent);
 }
 
 @media (max-width: 480px) {

@@ -100,7 +100,7 @@
             <button id="terminal-sidebar-btn"><i data-lucide="square-terminal"></i> <span>Terminal</span><span id="terminal-sidebar-count" class="sidebar-badge hidden"></span></button>
             <button id="sticky-notes-sidebar-btn"><i data-lucide="sticky-note"></i> <span>Sticky Notes</span><span id="sticky-notes-sidebar-count" class="sidebar-badge hidden"></span></button>
             <button id="skills-btn"><i data-lucide="puzzle"></i> <span>Skills</span></button>
-            <button id="scheduler-btn"><i data-lucide="calendar-clock"></i> <span>Schedules</span></button>
+            <button id="scheduler-btn"><i data-lucide="calendar-clock"></i> <span>Scheduled Tasks</span></button>
           </div>
         </div>
         <div id="sidebar-sessions-header">
@@ -128,6 +128,7 @@
             </div>
           </div>
         </div>
+        <div id="ralph-loop-section"></div>
         <div id="sidebar-panel-projects" class="sidebar-panel hidden">
           <div id="project-list"></div>
         </div>
@@ -1033,7 +1034,49 @@
         <div class="ralph-settings-row">
           <label for="ralph-max-iterations">Max iterations</label>
           <input type="number" id="ralph-max-iterations" min="1" max="100" value="25" class="ralph-input-number">
-          <span class="ralph-settings-hint">How many code → judge cycles before stopping.</span>
+          <span class="ralph-settings-hint">How many code &rarr; judge cycles before stopping.</span>
+        </div>
+        <div class="ralph-settings-row">
+          <label for="ralph-repeat">Repeat</label>
+          <select id="ralph-repeat" class="ralph-input-select">
+            <option value="none">No Repeat</option>
+            <option value="daily">Every Day</option>
+            <option value="weekdays">Every Weekday</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="custom">Custom...</option>
+          </select>
+        </div>
+        <div id="ralph-time-row" class="ralph-settings-row" style="display:none">
+          <label for="ralph-time">Time</label>
+          <input type="time" id="ralph-time" value="09:00" class="ralph-input-text" style="width:120px">
+        </div>
+        <div id="ralph-custom-repeat" style="display:none">
+          <div class="ralph-settings-row">
+            <label>Every</label>
+            <input type="number" id="ralph-repeat-interval" min="1" max="30" value="1" class="ralph-input-number" style="width:60px">
+            <select id="ralph-repeat-unit" class="ralph-input-select" style="width:auto">
+              <option value="day">Day</option>
+              <option value="week">Week</option>
+              <option value="month">Month</option>
+            </select>
+          </div>
+          <div class="ralph-settings-row" id="ralph-custom-dow-row" style="display:none">
+            <label>On</label>
+            <div class="sched-dow-row">
+              <button type="button" class="sched-dow-btn" data-dow="1">M</button>
+              <button type="button" class="sched-dow-btn" data-dow="2">T</button>
+              <button type="button" class="sched-dow-btn" data-dow="3">W</button>
+              <button type="button" class="sched-dow-btn" data-dow="4">T</button>
+              <button type="button" class="sched-dow-btn" data-dow="5">F</button>
+              <button type="button" class="sched-dow-btn" data-dow="6">S</button>
+              <button type="button" class="sched-dow-btn" data-dow="0">S</button>
+            </div>
+          </div>
+        </div>
+        <div id="ralph-cron-preview" class="sched-cron-preview" style="display:none">
+          <span class="human" id="ralph-cron-human"></span>
+          <span id="ralph-cron-expr"></span>
         </div>
         <div id="ralph-review-summary"></div>
       </div>
@@ -1061,27 +1104,7 @@
   </div>
 </div>
 
-<!-- Scheduler Calendar Modal -->
-<div id="scheduler-modal" class="hidden">
-  <div class="confirm-backdrop"></div>
-  <div class="confirm-dialog scheduler-dialog">
-    <div class="scheduler-header">
-      <div class="scheduler-nav">
-        <button class="scheduler-nav-btn" id="scheduler-prev"><i data-lucide="chevron-left"></i></button>
-        <button class="scheduler-nav-btn" id="scheduler-next"><i data-lucide="chevron-right"></i></button>
-      </div>
-      <span class="scheduler-month-label" id="scheduler-month-label"></span>
-      <button class="scheduler-today-btn" id="scheduler-today">Today</button>
-      <div class="scheduler-view-toggle">
-        <button class="scheduler-view-btn active" data-view="month">Month</button>
-        <button class="scheduler-view-btn" data-view="week">Week</button>
-      </div>
-      <button class="scheduler-close" id="scheduler-close"><i data-lucide="x"></i></button>
-    </div>
-    <div class="scheduler-body" id="scheduler-body"></div>
-    <button class="scheduler-fab" id="scheduler-add" title="New schedule">+</button>
-  </div>
-</div>
+<!-- Scheduler panel is dynamically created in #app by scheduler.js -->
 
 <!-- Schedule Edit Modal -->
 <div id="schedule-edit-modal" class="hidden">
@@ -1096,12 +1119,9 @@
         <label class="sched-field-label" for="sched-name">Name</label>
         <input type="text" class="sched-field-input" id="sched-name" placeholder="e.g. Daily Code Review" maxlength="60" spellcheck="false" autocomplete="off">
       </div>
-      <div class="sched-field">
-        <label class="sched-field-label">Loop</label>
-        <select class="sched-field-select" id="sched-loop-select">
-          <option value="">Select a loop...</option>
-        </select>
-        <span class="sched-field-hint">Choose from existing Ralph Loops in .claude/loops/</span>
+      <div class="sched-field" id="sched-job-field">
+        <label class="sched-field-label">Job</label>
+        <div class="sched-field-hint" id="sched-job-name" style="font-weight:600;color:var(--text)"></div>
       </div>
       <div class="sched-field">
         <label class="sched-field-label">Repeat</label>
