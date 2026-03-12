@@ -585,6 +585,36 @@
 .file-viewer-btn.hidden { display: none; }
 .file-viewer-btn .lucide { width: 16px; height: 16px; }
 
+/* Tab size inline control */
+.file-viewer-tab-size {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  height: 28px;
+}
+
+.file-viewer-tab-size-btn {
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: "Roboto Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  line-height: 26px;
+}
+
+.file-viewer-tab-size-btn + .file-viewer-tab-size-btn {
+  border-left: 1px solid var(--border);
+}
+
+.file-viewer-tab-size-btn:hover { background: var(--sidebar-hover); color: var(--text); }
+.file-viewer-tab-size-btn.active { background: var(--accent-bg); color: var(--accent); }
+
 /* --- Markdown rendered view --- */
 .file-viewer-markdown {
   padding: 20px 24px;
