@@ -408,6 +408,7 @@
             <div class="settings-nav-category">Project</div>
             <button class="settings-nav-item active" data-section="profile"><span>Profile</span></button>
             <button class="settings-nav-item" data-section="defaults"><span>Model &amp; Behavior</span></button>
+            <button class="settings-nav-item" data-section="display"><span>Display</span></button>
             <div class="settings-nav-separator"></div>
             <div class="settings-nav-category">Configuration</div>
             <button class="settings-nav-item" data-section="instructions"><span>CLAUDE.md</span></button>
@@ -482,6 +483,18 @@
                 <label class="settings-label">Effort</label>
                 <div class="settings-hint">Controls how much thinking effort Claude puts into responses. Higher effort means longer, more thorough responses.</div>
                 <div class="settings-btn-group" id="ps-effort-bar"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Display -->
+          <div class="ps-section" data-section="display">
+            <h2>Display</h2>
+            <p class="ps-section-desc">Configure how content is displayed in the file viewer.</p>
+            <div class="settings-card">
+              <div class="settings-field">
+                <label class="settings-label">Tab Size</label>
+                <div class="settings-hint">Sets the default tab display width when opening files.</div>
+                <div class="settings-btn-group" id="ps-tab-size-bar"></div>
               </div>
             </div>
           </div>
@@ -623,6 +636,7 @@
           <div class="settings-nav-category">General</div>
           <button class="settings-nav-item active" data-section="overview"><span>Status</span></button>
           <button class="settings-nav-item" data-section="notifications"><span>Notifications</span></button>
+          <button class="settings-nav-item" data-section="display"><span>Display</span></button>
           <div class="settings-nav-separator"></div>
           <div class="settings-nav-category">Session</div>
           <button class="settings-nav-item" data-section="models"><span>Model &amp; Behavior</span></button>
@@ -828,6 +842,17 @@
               <input type="checkbox" id="settings-notif-sound">
               <span class="toggle-track"><span class="toggle-thumb"></span></span>
             </label>
+          </div>
+        </div>
+        <div class="server-settings-section" data-section="display">
+          <h2>Display</h2>
+          <p class="settings-hint" style="margin-bottom: 20px;">Configure how content is displayed in the file viewer.</p>
+          <div class="settings-card">
+            <div class="settings-field">
+              <label class="settings-label">Tab Size</label>
+              <div class="settings-hint">Sets the default tab display width when opening files.</div>
+              <div class="settings-btn-group" id="ss-tab-size-bar"></div>
+            </div>
           </div>
         </div>
         <div class="server-settings-section" data-section="claudemd">
